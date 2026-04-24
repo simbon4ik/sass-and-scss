@@ -1,0 +1,50 @@
+@for $n from 1 through 100
+    .number-#{$n}
+        color: rgb($n, 256 - $n, 0)
+
+$bg-color: #dddddd
+$link-color: #5d2191
+
+@mixin block-style($height)
+    background-color: $bg-color
+    padding-top: 20px
+    box-sizing: border-box
+    height: $height
+
+body
+    font-family: Arial, sans-serif
+
+h1
+    font-size: 26px
+
+.width_settings
+    width: 800px
+    text-align: center
+    margin: 0px auto
+    header
+        .menu
+            @include block-style(60px)
+            margin: 20px
+            .links
+                a
+                    margin: 10px
+                    color: $link-color
+                    text-decoration: underline
+    .main_block
+        @include block-style(180px)
+        margin: 20px
+    .table
+        margin: 20px
+        .column
+            @include block-style(180px)
+            display: inline-block
+            width: 31%
+            margin-right: 3.5%
+        .last_column
+            @include block-style(180px)
+            display: inline-block
+            width: 31%
+            margin-right: 0%
+    .ending
+        @include block-style(60px)
+        margin: 20px
